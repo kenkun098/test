@@ -1,0 +1,129 @@
+/* 全体（中央寄せ） */
+.show {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* パンくず（商品一覧 ＞ 商品名） */
+.show__breadcrumb {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.show__breadcrumb a {
+    color: #4a90d9;
+    text-decoration: none;
+}
+
+/* 左右2カラム */
+.show__container {
+    display: flex;
+    gap: 40px;
+}
+
+.show__left {
+    width: 45%;
+}
+
+.show__right {
+    width: 55%;
+}
+
+/* 商品画像 */
+.show__image {
+    width: 100%;
+    height: 250px;
+    margin-bottom: 10px;
+}
+
+.show__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 各入力項目（登録フォームと同じ作り） */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.form-group__input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.form-group__textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.form-group__seasons {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group__season {
+    font-size: 14px;
+}
+
+.form-group__error {
+    color: #e60000;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* 下部ボタンエリア */
+.show__buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.show__back {
+    background-color: #d9d9d9;
+    color: #3a3a3a;
+    text-decoration: none;
+    padding: 12px 50px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.show__submit {
+    background-color: #ffcc00;
+    color: #3a3a3a;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 削除フォーム（余白を消してボタンだけ見せる） */
+.show__delete-form {
+    margin: 0;
+}
+
+.show__delete {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}

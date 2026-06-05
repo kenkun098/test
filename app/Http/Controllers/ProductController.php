@@ -12,8 +12,29 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all();
+        $products = Product::paginate(6);
         return view('products.index', compact('products'));
+    }
+
+    public function search(Request $request)
+    {
+        $query = Product::query();
+
+        $keyword = $request->input('keyword');
+        if (!empty($keyword)) {
+            $query->where('name', 'like', '%' . $keyword . '%');
+        }
+
+        $sort = $request->input('sort');
+        if ($sort === 'high') {
+            $query->orderBy('price', 'desc');
+        } elseif ($sort === 'low') {
+            $query->orderBy('price', 'asc');
+        }
+
+        $products = $query->paginate(6);
+        $products->appends(['keyword' => $keyword, 'sort' => $sort]);
+        return view('products.index', compact('products', 'keyword', 'sort'));
     }
 
     public function show($id)

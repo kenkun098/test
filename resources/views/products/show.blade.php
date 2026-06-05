@@ -78,6 +78,12 @@
         <div class="show__buttons">
             <a href="/products" class="show__back">戻る</a>
             <button type="submit" form="updateForm" class="show__submit">変更を保存</button>
+
+            <form action="/products/{{ $product->id }}/delete" method="POST" class="show__delete-form">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="show__delete">🗑️</button>
+            </form>
         </div>
     </div>
 @endsection
