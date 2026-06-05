@@ -7,6 +7,8 @@ use App\Models\Season;
 
 class Product extends Model
 {
+    protected $fillable = ['name', 'price', 'image', 'description'];
+
     public function seasons()
     {
         return $this->belongsToMany(Season::class);
