@@ -4,7 +4,7 @@
     margin: 0 auto;
 }
 
-/* パンくず（商品一覧 ＞ 商品名） */
+/* （商品一覧 ＞ 商品名） */
 .show__breadcrumb {
     margin-bottom: 20px;
     font-size: 14px;
@@ -32,7 +32,8 @@
 /* 商品画像 */
 .show__image {
     width: 100%;
-    height: 250px;
+    max-width: 320px;
+    height: 240px;
     margin-bottom: 10px;
 }
 
@@ -116,6 +117,16 @@
     cursor: pointer;
 }
 
+/* 商品説明（全幅） */
+.show__description {
+    margin-top: 30px;
+    width: 100%;
+}
+
+.show__description .form-group__textarea {
+    width: 100%;
+}
+
 /* 削除フォーム（余白を消してボタンだけ見せる） */
 .show__delete-form {
     margin: 0;
@@ -126,4 +137,13 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
+    filter: grayscale(1) brightness(0.4);
+}
+
+.show__file {
+    margin-bottom: 24px;
+}
+
+.show__description {
+    margin-top: 10px;
 }

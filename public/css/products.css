@@ -12,7 +12,8 @@
 
 .product-list__add-btn {
     background-color: #ffa500;
-    color: #ffffff;
+    color: #3a3a3a;
+    font-weight: bold;
     text-decoration: none;
     padding: 10px 20px;
     border-radius: 6px;
@@ -51,4 +52,144 @@
     display: flex;
     justify-content: space-between;
     padding: 15px;
+}
+
+/* 一覧の本体：左サイドと右メインの2カラム */
+.product-list__body {
+    display: flex;
+    gap: 30px;
+}
+
+.product-list__sidebar {
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.product-list__main {
+    flex: 1;
+}
+
+/* 検索フォーム */
+.search-form__input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #cccccc;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.search-form__input::placeholder {
+    color: #cccccc;
+}
+
+.search-form__button {
+    width: 100%;
+    background-color: #ffcc00;
+    color: #3a3a3a;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.search-form__label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search-form__select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #cccccc;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3l4 4 4-4z' fill='%23999999'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+/* 検索フォーム全体の下に区切り線 */
+.search-form {
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+
+/* 並び替え条件タグ */
+.sort-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border: 1px solid #ffcc00;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.sort-tag__remove {
+    text-decoration: none;
+    color: #ffcc00;
+    font-size: 16px;
+}
+
+/* ページネーション */
+.product-list__pagination {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ページネーションの矢印アイコンのサイズを抑える */
+.product-list__pagination svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ページネーションのリンク全体 */
+.product-list__pagination nav>div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 各ページ番号・矢印 */
+.product-list__pagination a,
+.product-list__pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: #3a3a3a;
+    font-size: 14px;
+}
+
+/* 現在のページ（黄色い丸） */
+.product-list__pagination [aria-current="page"] span {
+    background-color: #ffcc00;
+    color: #ffffff;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* 「Showing ... results」の件数説明を隠す */
+.product-list__pagination p {
+    display: none !important;
+}
+
+/* 「Previous / Next」の文字リンクを隠す */
+.product-list__pagination nav>div:first-child {
+    display: none;
 }

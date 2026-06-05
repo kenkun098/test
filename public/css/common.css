@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: sans-serif;
+    font-family: 'Pacifico', cursive;
     background-color: #f5f5f5;
     color: #3a3a3a;
 }
@@ -19,9 +19,9 @@ body {
 }
 
 .header__logo {
-    font-size: 24px;
-    font-style: italic;
-    font-weight: bold;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 25px;
     color: #ffcc00;
     text-decoration: none;
 }
