@@ -26,6 +26,13 @@
                         <option value="low" {{ ($sort ?? '') === 'low' ? 'selected' : '' }}>低い順に表示</option>
                     </select>
                 </form>
+
+                @if (!empty($sort))
+                    <div class="sort-tag">
+                        <span class="sort-tag__text">{{ $sort === 'high' ? '高い順に表示' : '低い順に表示' }}</span>
+                        <a href="/products/search?keyword={{ $keyword ?? '' }}" class="sort-tag__remove">⊗</a>
+                    </div>
+                @endif
             </div>
 
             <div class="product-list__main">
