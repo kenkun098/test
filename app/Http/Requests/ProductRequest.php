@@ -14,10 +14,11 @@ class ProductRequest extends FormRequest
 
     public function rules(): array
     {
+        $imageRule = $this->isMethod('post') ? 'required|mimes:png,jpeg' : 'nullable|mimes:png,jpeg';
         return [
             'name' => 'required|string',
             'price' => 'required|integer|between:0,10000',
-            'image' => 'required|mimes:png,jpeg',
+            'image' => $imageRule,
             'seasons' => 'required',
             'description' => 'required|string|max:120',
         ];

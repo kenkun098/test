@@ -19,7 +19,33 @@ class ProductController extends Controller
     public function show($id)
     {
         $product = Product::findOrFail($id);
-        return view('products.show', compact('product'));
+        $seasons = Season::all();
+        return view('products.show', compact('product', 'seasons'));
+    }
+
+    public function update(ProductRequest $request, $id)
+    {
+        $product = Product::findOrFail($id);
+
+        $product->name = $request->input('name');
+        $product->price = $request->input('price');
+        $product->description = $request->input('description');
+
+        if ($request->hasFile('image')) {
+            $product->image = $request->file('image')->store('products', 'public');
+        }
+        $product->save();
+
+        $product->seasons()->sync($request->input('seasons'));
+
+        return redirect('/products');
+    }
+    
+    public function destroy($id)
+    {
+        $product =Product::findOrFail($id);
+        $product->delete();
+        return redirect('/products');
     }
 
     public function create()
