@@ -9,8 +9,12 @@
 @section('content')
     <div class="product-list">
         <div class="product-list__head">
-            <h1 class="product-list__title">商品一覧</h1>
-            <a href="/products/register" class="product-list__add-btn">+ 商品を追加</a>
+            @if (!empty($keyword))
+                <h1 class="product-list__title">"{{ $keyword }}"の商品一覧</h1>
+            @else
+                <h1 class="product-list__title">商品一覧</h1>
+                <a href="/products/register" class="product-list__add-btn">+ 商品を追加</a>
+            @endif
         </div>
 
         <div class="product-list__body">

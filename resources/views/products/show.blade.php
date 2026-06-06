@@ -18,9 +18,11 @@
 
             <div class="show__container">
                 <div class="show__left">
-                    <div class="show__image">
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-                    </div>
+                    @if (!$errors->any())
+                        <div class="show__image">
+                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                        </div>
+                    @endif
                     <div class="show__file">
                         <input type="file" name="image">
                         @error('image')
@@ -49,10 +51,13 @@
                     <div class="form-group">
                         <label class="form-group__label">季節</label>
                         <div class="form-group__seasons">
+                            @php
+                                $checkedSeasons = old('seasons', $errors->any() ? [] : $product->seasons->pluck('id')->toArray());
+                            @endphp
                             @foreach ($seasons as $season)
                                 <label class="form-group__season">
                                     <input type="checkbox" name="seasons[]" value="{{ $season->id }}"
-                                        {{ in_array($season->id, old('seasons', $product->seasons->pluck('id')->toArray())) ? 'checked' : '' }}>
+                                        {{ in_array($season->id, $checkedSeasons) ? 'checked' : '' }}>
                                     {{ $season->name }}
                                 </label>
                             @endforeach
@@ -80,7 +85,9 @@
             <form action="/products/{{ $product->id }}/delete" method="POST" class="show__delete-form">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="show__delete">🗑️</button>
+                <button type="submit" class="show__delete">
+                    <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e60000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cline x1='10' y1='11' x2='10' y2='17'/%3E%3Cline x1='14' y1='11' x2='14' y2='17'/%3E%3C/svg%3E" alt="削除">
+                </button>
             </form>
         </div>
     </div>

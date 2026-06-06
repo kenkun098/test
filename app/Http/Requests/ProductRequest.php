@@ -18,7 +18,7 @@ class ProductRequest extends FormRequest
         return [
             'name' => 'required|string',
             'price' => 'required|integer|between:0,10000',
-            'image' => $imageRule,
+            'image' => 'required|mimes:png,jpeg',
             'seasons' => 'required',
             'description' => 'required|string|max:120',
         ];
