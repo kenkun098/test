@@ -2,30 +2,17 @@
 
 商品管理アプリケーション。商品の一覧・詳細表示、登録・更新・削除、検索、並び替え、ページネーション機能を備える。
 
-## 使用技術
-
-- PHP 8.5
-- Laravel 13
-- MySQL 8.4
-- Laravel Sail (Docker)
-- Vite
-
 ## 環境構築
+
+### Dockerビルド
 
 ```bash
 git clone git@github.com:kenkun098/test.git
 cd test
-```
-
-### .env の準備
-
-```bash
 cp .env.example .env
 ```
 
-### 依存パッケージのインストール
-
-Sail 起動前に composer をインストール:
+依存パッケージのインストール:
 
 ```bash
 docker run --rm \
@@ -36,23 +23,29 @@ docker run --rm \
     composer install --ignore-platform-reqs
 ```
 
-### コンテナの起動
-
 ```bash
 ./vendor/bin/sail up -d
 ```
 
-### アプリケーションキーの生成・マイグレーション
+### Laravel環境構築
 
 ```bash
 ./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate --seed
 ```
 
-## 使用方法
+## 使用技術(実行環境)
 
-ブラウザで http://localhost にアクセス。
+- PHP 8.5.6
+- Laravel 13.8
+- MySQL 8.4
+- Laravel Sail (Docker)
+- Vite
 
 ## ER図
 
 ![ER図](docs/er.png)
+
+## URL
+
+- 開発環境 : http://localhost/
